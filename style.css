@@ -45,7 +45,7 @@ header p { margin: 0; max-width: 36rem; color: var(--muted); }
   .columns { grid-template-rows: auto repeat(3, 1fr); row-gap: 1rem; }
   .columns section { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .columns section ul { grid-row: span 3; grid-template-rows: subgrid; }
-  .col-label { justify-self: start; margin-bottom: .5rem; }
+  .columns .col-label { justify-self: start; margin-bottom: .5rem; }
 }
 
 .col-label {
