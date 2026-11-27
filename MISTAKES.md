@@ -30,3 +30,4 @@ Every real mistake made while building this site, how it was caught, and the fix
 - **Contrast:** `check.py` tests every colour pair in style.css on every push. The lowest text pair is 5.48:1.
 - **Content rules:** `check.py` also fails on banned claims, a broken link, a missing status line, a private live site, or a source page that changes. It caught every one of these when planted in a test copy.
 - **Lighthouse** (live site, mobile and desktop): 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO.
+- **Phone:** I opened the live site on my own phone and scrolled the whole page; the layout looked fine.
