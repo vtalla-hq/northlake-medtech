@@ -18,6 +18,7 @@ PAIRS = [
     ("--blue", "--bg", 4.5), ("--blue", "--soft", 4.5),
     ("--live", "--bg", 4.5), ("--dev", "--soft", 4.5),
     ("#ffffff", "--blue", 3.0),  # white logo mark on blue
+    ("--blue", "--bg", 3.0), ("--icon-dev", "--soft", 3.0),  # card icons
 ]
 colours = dict(re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{6})", css))
 
@@ -48,11 +49,11 @@ for pattern, label in BANNED.items():
     for m in re.finditer(pattern, text, flags=re.I):
         failures.append(f"banned claim ({label}): '{text[max(0, m.start() - 30):m.end() + 30].strip()}'")
 
-# 3. Every card says how we know or what's missing, and nothing In development looks open (MISTAKES #1, #4).
+# 3. Every card says what operating means or what's missing, and nothing In development looks open (MISTAKES #1, #4).
 cards = re.findall(r'<li class="card( planned)?">(.*?)</li>', html, flags=re.S)
 for planned, body in cards:
     name = re.search(r"<h3>(.*?)</h3>", body).group(1)
-    need = ["What's still missing:", "In development, not open"] if planned else ["How we know:", "Operating"]
+    need = ["What's still missing:", "In development, not open"] if planned else ["Operating means:", "Operating"]
     for phrase in need:
         if phrase not in body:
             failures.append(f"card '{name}' is missing '{phrase}'")

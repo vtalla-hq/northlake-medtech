@@ -37,9 +37,9 @@ python check.py
 
 Standard library plus `curl`. GitHub Actions runs it on every push and once a week. Each check exists because the AI got that thing wrong once while building this (the numbers refer to MISTAKES.md):
 
-- **Contrast:** every text colour pair in `style.css` meets WCAG AA, 4.5:1 for text and 3:1 for the logo mark (#5, #7).
+- **Contrast:** every text colour pair in `style.css` meets WCAG AA, 4.5:1 for text and 3:1 for the logo mark and icons (#5, #7).
 - **Banned claims:** fails on FDA / 510(k) / CE mark, "certified", "launch", "phase", dates and percentages in the visible text (#2, #3, #4, #12).
-- **Cards:** exactly 3 Operating and 3 In-development cards. Each one has its "How we know" or "What's still missing" line, and every In-development card says "not open" (#1, #4).
+- **Cards:** exactly 3 Operating and 3 In-development cards. Each one has its "Operating means" or "What's still missing" line, and every In-development card says "not open" (#1, #4).
 - **Links:** local files exist, web links load, and the live site isn't behind Netlify's login (#6, #10). The Health Canada source must still contain the sentence the page relies on.
 - **Footer count:** the number of mistakes claimed in the footer matches MISTAKES.md.
 
