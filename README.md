@@ -18,7 +18,9 @@ Then open http://localhost:8000. Opening `index.html` directly also works in a n
 
 ## Deploy
 
-Hosted on Netlify, linked to this GitHub repo. Every push to `main` redeploys automatically. Settings: no build command, publish directory is the repo root.
+Hosted on Netlify, linked to this GitHub repo. Every push to `main` redeploys automatically. Settings: no build command, publish directory is the repo root, project visibility set to Public (Netlify defaults new projects to private).
+
+Netlify's free plan injects a small script that shows a "Powered by Netlify" badge; it can't be turned off without a paid plan. The site's own code has no JavaScript.
 
 ## Edit
 
