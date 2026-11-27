@@ -77,7 +77,7 @@ for href in re.findall(r'href="([^"#]+)"', html) + [LIVE]:
     if href.startswith("http"):
         # curl with its default user agent: canada.ca stalls Python's HTTP client and unknown agents, but serves curl.
         out = subprocess.run(
-            ["curl", "-sSL", "--compressed", "--max-time", "30",
+            ["curl", "-sSL", "--compressed", "--max-time", "30", "--retry", "3", "--retry-all-errors",
              "-w", "\n%{http_code}", href],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
