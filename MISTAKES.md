@@ -23,7 +23,6 @@ Every real mistake made while building this site, how it was caught, and the fix
 | 13 | Claude | First version of check.py reported the real Health Canada source as broken (timed out). | The page loaded in a browser and in plain curl, so the checker was wrong. | Fetch with curl. canada.ca stalls Python and unknown user agents. |
 | 14 | Claude | Netlify's "Powered by Netlify" badge covered the last card's text at 375px. Only the desktop live page had been checked. | I spotted it while reviewing the live site. | Can't hide it on the free plan, so the footer has room below for the badge. |
 | 15 | Claude | "How we know" lines read as real evidence for a made-up hub. | I flagged it in review: a reviewer who checks sources would poke at it. | Relabelled "Operating means:", so it reads as part of the scenario. |
-
 | 16 | Claude | check.py had no retries, so one transient GitHub 503 turned CI red although every link was fine. | The GitHub Actions run failed; the same link returned 200 locally. | curl now retries up to 3 times before reporting a link as broken. |
 
 ## Checks run
